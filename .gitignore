@@ -1,0 +1,34 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+ENV/
+
+# Flask instance folder (contains configuration and session files not under version control)
+instance/
+
+# IDE-specific files (example for VS Code, add others as needed)
+.vscode/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribution / build files
+dist/
+build/
+*.egg-info/
+
+# Secret files and databases
+.env
+.flaskenv
+# If using a local SQLite database
+*.sqlite
+*.db

@@ -1,0 +1,36 @@
+<nav>
+    <ul class="menu">
+        <li><a href="#">Candidatura</a>
+            <ul>
+                <li>
+                    <a href="{{ url_for('candidatura.listar') }}">Listar</a>
+                    <a href="{{ url_for('candidatura.cadastrar') }}">Cadastrar</a>
+                </li>
+            </ul>
+        </li>
+        <li><a href="#">Empresa</a>
+            <ul>
+                <li>
+                    <a href="{{ url_for('empresa.listar') }}">Listar</a>
+                    <a href="{{ url_for('empresa.cadastrar') }}">Cadastrar</a>
+                </li>
+            </ul>
+        </li>
+        <li><a href="#">Stack</a>
+            <ul>
+                <li>
+                    <a href="{{ url_for('stack.listar') }}">Listar</a>
+                    <a href="{{ url_for('stack.cadastrar') }}">Cadastrar</a>
+                </li>
+            </ul>
+        </li>
+        <li><a href="#">Linguagem de Programação</a>
+            <ul>
+                <li>
+                    <a href="{{ url_for('linguagem_de_programacao.listar') }}">Listar</a>
+                    <a href="{{ url_for('linguagem_de_programacao.cadastrar') }}">Cadastrar</a>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</nav>

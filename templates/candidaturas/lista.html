@@ -1,0 +1,41 @@
+{% extends "template.html" %}
+{% block content %}
+<h1>Lista de Candidaturas</h1>
+<table>
+    <thead>
+        <tr>
+            <td>Empresa</td>
+            <td>Linguagem de Programação</td>
+            <td>Framework</td>
+            <td>Data</td>
+            <td colspan="2"></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for candidatura in candidaturas %}
+        <tr>
+            <td>{{ candidatura.empresa.nome }}</td>
+            <td>{{ candidatura.stack.linguagem_de_programacao.nome }}</td>
+            <td>{{ candidatura.stack.framework }}</td>
+            <td>{{ candidatura.data_br }}</td>
+            <td>
+                <form
+                    action="{{ url_for('candidatura.editar', id=candidatura.id) }}"
+                    method="get"
+                >
+                    <button type="submit">Editar</button>
+                </form>
+            </td>
+            <td>
+                <form
+                    action="{{ url_for('candidatura.excluir', id=candidatura.id) }}"
+                    method="get"
+                >
+                    <button type="submit">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

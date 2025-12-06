@@ -1,0 +1,29 @@
+{% extends "template.html" %}
+{% block content %}
+<h1>Lista de Empresas</h1>
+<table>
+    <thead>
+        <tr>
+            <td>Nome</td>
+            <td colspan="2"></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for empresa in empresas %}
+            <tr>
+                <td>{{ empresa.nome }}</td>
+                <td>
+                    <form action="{{ url_for('empresa.editar', id=empresa.id) }}" method="get">
+                        <button type="submit">Editar</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="{{ url_for('empresa.excluir', id=empresa.id) }}" method="get">
+                        <button type="submit">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

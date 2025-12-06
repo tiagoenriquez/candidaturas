@@ -1,0 +1,22 @@
+{% extends "template.html" %}
+{% block content %}
+<h1>Cadastro de Stack</h1>
+<form action="{{ url_for('stack.inserir') }}" method="post">
+    <div class="row">
+        <label for="framework">Framework</label>
+        <input type="text" name="framework" id="framework" autofocus />
+    </div>
+    <div class="row">
+        <label for="linguagem_de_programacao"></label>
+        <select name="linguagem_de_programacao_id" id="linguagem_de_programacao">
+            <option value="0">Selecione</option>
+            {% for linguagem_de_programacao in linguagens_de_programacao%}
+            <option value="{{ linguagem_de_programacao.id }}">
+                {{ linguagem_de_programacao.nome }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}

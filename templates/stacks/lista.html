@@ -1,0 +1,31 @@
+{% extends "template.html" %}
+{% block content %}
+<h1>Lista de Stacks</h1>
+<table>
+    <thead>
+        <tr>
+            <td>Framework</td>
+            <td>Linguagem de Programação</td>
+            <td colspan="2"></td>
+        </tr>
+    </thead>
+    <tbody>
+        {% for stack in stacks %}
+            <tr>
+                <td>{{ stack.framework }}</td>
+                <td>{{ stack.linguagem_de_programacao.nome }}</td>
+                <td>
+                    <form action="{{ url_for('stack.editar', id=stack.id) }}" method="get">
+                        <button type="submit">Editar</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="{{ url_for('stack.excluir', id=stack.id) }}" method="get">
+                        <button type="submit">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "template.html" %}
+{% block content %}
+<h1>Edição de Candidatura</h1>
+<form action="{{ url_for('candidatura.atualizar', id=candidatura.id) }}" method="post">
+    <div class="row">
+        <label for="empresa">Empresa</label>
+        <select name="empresa_id" id="empresa">
+            <option value="{{ candidatura.empresa_id }}">{{ candidatura.empresa.nome }}</option>
+            {% for empresa in empresas %}
+            <option value="{{ empresa.id }}">{{ empresa.nome }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="row">
+        <label for="stack">Stack</label>
+        <select name="stack_id" id="stack">
+            <option value="{{ candidatura.stack_id }}">
+                {{
+                    candidatura.stack.linguagem_de_programacao.nome
+                }}/{{
+                    candidatura.stack.framework
+                }}
+            </option>
+            {% for stack in stacks %}
+            <option value="{{ stack.id }}">
+                {{ stack.linguagem_de_programacao.nome }}/{{ stack.framework }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="row">
+        <label for="data">Data</label>
+        <input type="date" name="data" id="data" value="{{ candidatura.data }}" required />
+    </div>
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}
