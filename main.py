@@ -1,34 +1,37 @@
-from dotenv import load_dotenv
-import os
-from flask import Flask, redirect, url_for
-from werkzeug import Response
+from flask import Flask, render_template
 
-from config.database.init_db import init_db
+from src.config.CorsConfig import config_cors
+from src.config.DatabaseConfig import config_db
 from src.routes.CandidaturaRoute import candidatura_blueprint
-from src.routes.EmpresaRoute import empresa_blueprint
-from src.routes.LinguagemDeProgramacaoRoute import linguagem_de_programacao_blueprint
-from src.routes.StackRoute import stack_blueprint
+from src.routes.CompetenciaRoute import competencia_blueprint
+from src.routes.CompetenciaDeCandidaturaRoute import (
+    competencia_de_candidatura_blueprint,
+)
+from src.routes.TipoDeCompetenciaRoute import tipos_de_competencia_blueprint
 
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="./templates/dist/assets")
 
 
-load_dotenv()
-app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("SQLALCHEMY_DATABASE_URI")
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-init_db(app)
+config_cors(app)
+config_db(app)
 
 
 @app.route("/")
-def index() -> Response:
-    return redirect(url_for("candidatura.listar"))
+def index() -> str:
+    return render_template("dist/index.html")
+
+
+@app.errorhandler(404)
+def not_found(e) -> str:
+    return render_template("dist/index.html")
 
 
 app.register_blueprint(candidatura_blueprint)
-app.register_blueprint(empresa_blueprint)
-app.register_blueprint(linguagem_de_programacao_blueprint)
-app.register_blueprint(stack_blueprint)
+app.register_blueprint(competencia_blueprint)
+app.register_blueprint(competencia_de_candidatura_blueprint)
+app.register_blueprint(tipos_de_competencia_blueprint)
 
 
 if __name__ == "__main__":
-    app.run(port=9046)
+    app.run(port=12183)

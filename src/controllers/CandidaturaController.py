@@ -1,72 +1,60 @@
+from http import HTTPStatus
 from typing import cast
-from flask import render_template, request
+from flask import request
+from werkzeug import Response
 
-from src.controllers.ErroController import mostrar_erro
+from src.config.ResponseConfig import error_response, success_response
 from src.models.Candidatura import Candidatura
-from src.repositories.CandidaturaRepository import CandidaturaRepository as repository
-from src.repositories.EmpresaRepository import EmpresaRepository
-from src.repositories.StackRepository import StackRepository
 from src.schemas.CandidaturaSchema import CandidaturaSchema
+from src.services.CandidaturaService import CandidaturaService as service
 
 
-template_path = "candidaturas/"
-
-
-def atualizar(id: int) -> str:
+def atualizar(id: int) -> Response:
     try:
-        dict = request.form.to_dict()
-        dict["id"] = str(id)
-        candidatura = cast(Candidatura, CandidaturaSchema().load(dict))
-        repository.atualizar(candidatura)
-        return listar()
-    except Exception as e:
-        return mostrar_erro(e)
+        candidatura_json = request.get_json()
+        candidatura_json["id"] = str(id)
+        candidatura = cast(Candidatura, CandidaturaSchema().load(candidatura_json))
+        service.atualizar(candidatura)
+        mensagem = "Candidatura atualizada com sucesso."
+        return success_response({"mensagem": mensagem})
+    except Exception as exception:
+        return error_response(exception)
 
 
-def cadastrar() -> str:
+def excluir(id: int) -> Response:
     try:
-        return render_template(
-            f"{template_path}cadastro.html",
-            empresas=EmpresaRepository.listar(),
-            stacks=StackRepository.listar(),
-        )
-    except Exception as e:
-        return mostrar_erro(e)
+        service.excluir(id)
+        mensagem = "Candidatura excluída com sucesso."
+        return success_response({"mensagem": mensagem})
+    except Exception as exception:
+        return error_response(exception)
 
 
-def editar(id: int) -> str:
+def inserir() -> Response:
     try:
-        return render_template(
-            f"{template_path}edicao.html",
-            candidatura=CandidaturaSchema().dump(repository.procurar(id)),
-            empresas=EmpresaRepository.listar(),
-            stacks=StackRepository.listar(),
-        )
-    except Exception as e:
-        return mostrar_erro(e)
+        candidatura_json = request.get_json()
+        candidatura = cast(Candidatura, CandidaturaSchema().load(candidatura_json))
+        id = service.inserir(candidatura)
+        pass
+        mensagem = "Candidatura cadastrada com sucesso."
+        return success_response({"mensagem": mensagem}, HTTPStatus.CREATED)
+    except Exception as exception:
+        return error_response(exception)
 
 
-def excluir(id: int) -> str:
+def listar() -> Response:
     try:
-        repository.excluir(id)
-        return listar()
-    except Exception as e:
-        return mostrar_erro(e)
-
-
-def inserir() -> str:
-    try:
-        candidatura = cast(Candidatura, CandidaturaSchema().load(request.form))
-        repository.inserir(candidatura)
-        return listar()
-    except Exception as e:
-        return mostrar_erro(e)
-
-
-def listar() -> str:
-    try:
-        candidaturas = repository.listar()
+        candidaturas = service.listar()
         schema = CandidaturaSchema(many=True).dump(candidaturas)
-        return render_template(f"{template_path}lista.html", candidaturas=schema)
-    except Exception as e:
-        return mostrar_erro(e)
+        return success_response({"candidaturas": schema})
+    except Exception as exception:
+        return error_response(exception)
+
+
+def procurar(id: int) -> Response:
+    try:
+        candidatura = service.procurar(id)
+        schema = CandidaturaSchema().dump(candidatura)
+        return success_response({"candidatura": schema})
+    except Exception as exception:
+        return error_response(exception)

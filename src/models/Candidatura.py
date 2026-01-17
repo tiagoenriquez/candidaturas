@@ -1,15 +1,18 @@
-from src.connections.DatabaseConnection import db
-from src.models.Empresa import Empresa
-from src.models.Stack import Stack
+from typing import List
+from sqlalchemy.orm import Mapped, relationship
+
+from src.config.DatabaseConfig import db
+from src.models.Competencia import Competencia
 
 
 class Candidatura(db.Model):
     __tablename__ = "candidaturas"
 
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    data = db.Column(db.Date, nullable=False)
-    empresa_id = db.Column(db.Integer, db.ForeignKey("empresas.id"), nullable=False)
-    stack_id = db.Column(db.Integer, db.ForeignKey("stacks.id"), nullable=False)
+    empresa = db.Column(db.String(127), nullable=False)
+    nome = db.Column(db.String(127), nullable=False)
+    data = db.Column(db.Date)
 
-    empresa = db.relationship("Empresa", back_populates="candidaturas")
-    stack = db.relationship("Stack", back_populates="candidaturas")
+    competencias = db.relationship(
+        "CompetenciaDeCandidatura", back_populates="candidatura"
+    )
